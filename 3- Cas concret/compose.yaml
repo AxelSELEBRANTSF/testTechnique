@@ -1,0 +1,46 @@
+services:
+  db:
+    image: mysql
+    container_name: mysql-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: MovieApp
+      MYSQL_USER: user
+      MYSQL_PASSWORD: user
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./mysql-config:/etc/mysql/conf.d
+      - ./db:/docker-entrypoint-initdb.d 
+  
+  backend:
+    build:
+      context: ./Back-End/MovieApp
+      dockerfile: Dockerfile
+    container_name: movieapp-backend
+    depends_on:
+      - db
+    environment:
+      DATABASE_URL: "mysql://user:user@db:3306/MovieApp"
+    volumes:
+      - ./Back-End/MovieApp:/app
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: ./Front-end/MovieApp
+      dockerfile: Dockerfile
+    container_name: movieapp-frontend
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
+    environment:
+      - VITE_API_BASE_URL=http://backend:8000
+    volumes:
+      - ./Front-end/MovieApp:/app
+
+volumes:
+  db_data:
