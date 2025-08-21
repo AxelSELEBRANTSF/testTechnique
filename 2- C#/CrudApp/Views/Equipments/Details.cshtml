@@ -1,0 +1,35 @@
+@model CrudApp.Models.Equipment
+
+@{
+    ViewData["Title"] = "Détails";
+}
+
+<h1>Détails de l'équipement</h1>
+
+<div>
+    <dl class="row">
+        <dt class="col-sm-2">Référence</dt>
+        <dd class="col-sm-10">@Model.Reference</dd>
+
+        <dt class="col-sm-2">Nom</dt>
+        <dd class="col-sm-10">@Model.Name</dd>
+
+        <dt class="col-sm-2">Catégorie</dt>
+        <dd class="col-sm-10">@Model.Category</dd>
+
+        <dt class="col-sm-2">Description</dt>
+        <dd class="col-sm-10">@Model.Description</dd>
+
+        <dt class="col-sm-2">Prix/jour</dt>
+        <dd class="col-sm-10">@Model.RentalPricePerDay €</dd>
+
+        <dt class="col-sm-2">Disponible</dt>
+        <dd class="col-sm-10">@(Model.IsAvailable ? "Oui" : "Non")</dd>
+
+        <dt class="col-sm-2">Ajouté le</dt>
+        <dd class="col-sm-10">@Model.CreatedAt.ToShortDateString()</dd>
+    </dl>
+</div>
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Modifier</a>
+<a asp-action="Index" class="btn btn-secondary">Retour</a>

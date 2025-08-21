@@ -1,0 +1,38 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:15
+    container_name: crud_postgres
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: user
+      POSTGRES_DB: AppCruddb
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+  web:
+    build: ./CrudApp
+    container_name: crud_app
+    depends_on:
+      - db
+    ports:
+      - "5000:8080"
+      - "5001:8081"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Host=db;Database=AppCruddb;Username=user;Password=user
+    command: >
+      sh -c "
+      echo 'Waiting for database...';
+      until pg_isready -h db -p 5432 -U user; do
+        sleep 2;
+      done;
+      echo 'Database ready, starting app';
+      dotnet CrudApp.dll
+      "
+
+volumes:
+  db_data:

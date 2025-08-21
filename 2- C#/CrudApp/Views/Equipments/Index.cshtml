@@ -1,0 +1,40 @@
+@model IEnumerable<CrudApp.Models.Equipment>
+
+@{
+    ViewData["Title"] = "Liste des équipements";
+}
+
+<h1>Liste des équipements</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Ajouter un équipement</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Référence</th>
+            <th>Nom</th>
+            <th>Catégorie</th>
+            <th>Prix/jour</th>
+            <th>Disponible</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>@item.Reference</td>
+            <td>@item.Name</td>
+            <td>@item.Category</td>
+            <td>@item.RentalPricePerDay €</td>
+            <td>@(item.IsAvailable ? "Oui" : "Non")</td>
+            <td>
+                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info btn-sm">Détails</a> |
+                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Modifier</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Supprimer</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
