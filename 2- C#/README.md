@@ -1,44 +1,51 @@
 # Exercice : CRUD en C# avec Docker
 
-L'objectif de cet exercice est de développer une application web CRUD (Create, Read, Update, Delete) complète en utilisant C# et .NET. L'application et sa base de données seront conteneurisées à l'aide de Docker et orchestrées avec Docker Compose.
+# CrudApp
 
-## 🛠️ Technologies utilisées
-- **Langage**: C# (.NET)
-- **Framework** : ASP.NET Core MVC
-- **Base de données**: SQL Server/PostgreSQL/MySQL
-- **Conteneurisation**: Docker & Docker Compose
+## Description
 
-## Structure du projet
-```bash
-2- C#/
-├── CrudApp/                 # C# Application
-├── 2- C#.sln                # Le fichier de solution de l'application
-├── scripts/ (facultatif)    # Script additionnel
-└── README.md                # Ce fichier
+L'objectif de cet exercice est de développer une application web CRUD complète en utilisant C# et .NET. On a choisit d'ajouter un objet **Equipment**.  
+Elle permet d’effectuer toutes les opérations CRUD (Créer, Lire, Mettre à jour, Supprimer) sur les équipements via une interface web simpl.
+L'application est conçue pour être exécutée entièrement via **Docker**, avec un conteneur pour la base de données PostgreSQL et un conteneur pour l'application web.
+
+## Fonctionnalités
+
+- **Lister les équipements**
+- **Créer un nouvel équipement**
+- **Modifier un équipement existant**
+- **Supprimer un équipement**
+
+Toutes les actions sont accessibles via l’interface web.
+
+## Installation et lancement avec Docker
+
+1. Cloner le projet :  
+   ```bash
+   git clone https://github.com/AxelSELEBRANTSF/testTechnique.git
+   cd "testTechnique/2- C#"
+   ```
+
+2. Lancer les conteneurs Docker
+    ```bash
+    docker-compose up --build
+    ```
+
+3. Attendre que la base de données soit prête et que l'application web démarre.
+
+4. Ouvrir votre navigateur et accéder à "http://localhost:5000/Equipments/"
+
+## Notes
+
+L'application applique automatiquement les migrations Entity Framework Core au démarrage du conteneur web.  
+
+Grâce au code suivant dans `Program.cs` :
+
+```csharp
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    db.Database.Migrate();
+}
 ```
 
-## Critères de validation
-- ✅ L'application C# implémente les fonctionnalités CRUD (Create, Read, Update, Delete).
-- ✅ Les données sont stockées et lues depuis la base de données conteneurisée.
-- ✅ L'application ASP.NET et la base de données sont conteneurisées.
-- ✅ Les deux applications se lancent grâce à docker compose.
-- ✅ La base de données et l'application peuvent communiquer entre eux
-- ✅ Les données persistent même après redémmarage des conteneurs.
-- ✅ Un README.md complet pour mettre à une personne tierce de lancer et reprendre le projet.
 
-## Accéder à l'application
-L'application est disponible sur:
-- http://localhost:5000 ou
-- https://localhost:5001 (SSL)
-
-## Lien utile
-
-Documentation C# conteneurisation : https://learn.microsoft.com/fr-fr/dotnet/core/docker/build-container?tabs=linux&pivots=dotnet-9-0
-
-Documentation Docker : https://docs.docker.com/
-
-## Livrable attendu
-- L'application complète du CRUD
-- Le Dockerfile associé à l'application
-- Le compose.yaml
-- Un README clair, permettant à une personne tierce de lancer et reprendre le projet.

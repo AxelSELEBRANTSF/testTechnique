@@ -1,0 +1,21 @@
+@model CrudApp.Models.Equipment
+
+@{
+    ViewData["Title"] = "Supprimer";
+}
+
+<h1>Supprimer équipement</h1>
+
+<h3>Etes-vous sûr de vouloir supprimer cet équipement ?</h3>
+
+<div>
+    <h4>@Model.Reference - @Model.Name</h4>
+    <p>Catégorie : @Model.Category</p>
+    <p>Prix/jour : @Model.RentalPricePerDay €</p>
+</div>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Supprimer</button>
+    <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+</form>

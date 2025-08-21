@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "/home/aselebran/Project/testTechnique/2- C#/CrudApp/CrudApp.csproj": {}
+    "C:\\Users\\Sonia Reffad\\Documents\\testTechnique\\2- C#\\CrudApp\\CrudApp.csproj": {}
   },
   "projects": {
-    "/home/aselebran/Project/testTechnique/2- C#/CrudApp/CrudApp.csproj": {
+    "C:\\Users\\Sonia Reffad\\Documents\\testTechnique\\2- C#\\CrudApp\\CrudApp.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/home/aselebran/Project/testTechnique/2- C#/CrudApp/CrudApp.csproj",
+        "projectUniqueName": "C:\\Users\\Sonia Reffad\\Documents\\testTechnique\\2- C#\\CrudApp\\CrudApp.csproj",
         "projectName": "CrudApp",
-        "projectPath": "/home/aselebran/Project/testTechnique/2- C#/CrudApp/CrudApp.csproj",
-        "packagesPath": "/home/aselebran/.nuget/packages/",
-        "outputPath": "/home/aselebran/Project/testTechnique/2- C#/CrudApp/obj/",
+        "projectPath": "C:\\Users\\Sonia Reffad\\Documents\\testTechnique\\2- C#\\CrudApp\\CrudApp.csproj",
+        "packagesPath": "C:\\Users\\Sonia Reffad\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\Sonia Reffad\\Documents\\testTechnique\\2- C#\\CrudApp\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/home/aselebran/.nuget/NuGet/NuGet.Config"
+          "C:\\Users\\Sonia Reffad\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
@@ -32,11 +32,43 @@
           "warnAsError": [
             "NU1605"
           ]
-        }
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.300"
       },
       "frameworks": {
         "net8.0": {
           "targetAlias": "net8.0",
+          "dependencies": {
+            "Microsoft.EntityFrameworkCore": {
+              "target": "Package",
+              "version": "[9.0.8, )"
+            },
+            "Microsoft.EntityFrameworkCore.Design": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[9.0.8, )"
+            },
+            "Microsoft.EntityFrameworkCore.SqlServer": {
+              "target": "Package",
+              "version": "[9.0.8, )"
+            },
+            "Microsoft.EntityFrameworkCore.Tools": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[9.0.8, )"
+            },
+            "Npgsql.EntityFrameworkCore.PostgreSQL": {
+              "target": "Package",
+              "version": "[9.0.4, )"
+            }
+          },
           "imports": [
             "net461",
             "net462",
@@ -56,7 +88,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/8.0.118/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.304/PortableRuntimeIdentifierGraph.json"
         }
       }
     }
